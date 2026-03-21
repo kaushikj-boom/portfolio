@@ -1,47 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kaushik Reddy | Developer Log</title>
-
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Your Choice</title>
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
-
 <body>
+    <!-- Matrix Background Canvas -->
+    <canvas id="matrix"></canvas>
 
-<canvas id="matrix"></canvas>
+    <!-- Typing Effects -->
+    <div id="nameTyping"></div>
+    <div id="questionTyping"></div>
 
-<div class="content">
+    <div class="scene-container">
+        <img src="bg.jpg" alt="Morpheus" class="background-img">
+        
+        <div class="pill-hitbox blue-hitbox" title="SWD (Software Development)">
+            <div class="glow blue-glow"></div>
+            <div class="pill-label blue-label">SWD</div>
+        </div>
+        
+        <div class="pill-hitbox red-hitbox" title="AI (Artificial Intelligence)">
+            <div class="glow red-glow"></div>
+            <div class="pill-label red-label">AI</div>
+        </div>
+    </div>
 
-<h1 id="nameTyping"></h1>
+    <script>
+        document.querySelector('.blue-hitbox').addEventListener('click', () => {
+            document.body.style.transition = 'background 1.5s';
+            document.body.style.background = '#06142e';
+            document.querySelector('.scene-container').style.opacity = '0';
+            setTimeout(() => {
+                alert('The story ends, you wake up in your bed and believe whatever you want to believe.');
+                location.reload();
+            }, 1000);
+        });
 
-<p class="subtitle">Building AI • Software • Experiments</p>
-
-<h2 class="sectionTitle">My Work Log</h2>
-
-<div class="posts">
-
-<!-- POST 1 -->
-
-<div class="post">
-<img src="images/project1.jpg">
-<p>Built my first AI portfolio website with matrix animation.</p>
-</div>
-
-<!-- POST 2 -->
-
-<div class="post">
-<img src="images/project2.jpg">
-<p>Experimenting with neural network visualizations.</p>
-</div>
-
-</div>
-
-</div>
-
-<script src="script.js"></script>
-
+        document.querySelector('.red-hitbox').addEventListener('click', () => {
+            document.body.style.transition = 'background 1.5s';
+            document.body.style.background = '#300202';
+            document.querySelector('.scene-container').style.opacity = '0';
+            setTimeout(() => {
+                alert('You stay in Wonderland, and I show you how deep the rabbit hole goes.');
+                location.reload();
+            }, 1000);
+        });
+    </script>
+    <script src="script.js?v=6"></script>
 </body>
 </html>
